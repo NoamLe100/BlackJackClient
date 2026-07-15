@@ -28,15 +28,20 @@ function App() {
     setResult(data.result)
   }
   return (
-    <div>
+    
+    <div id="table">
       <h1>Blackjack</h1>
-      <button onClick={handleStartGame}>Start Game</button>
-      <button onClick={handleHit}>hit</button>
-      <button onClick={handleStand}>stand</button>
       <p>Player sum: {playerSum ?? '-'}</p>
       <p>Dealer sum: {dealerSum ?? '-'}</p>
-      <p>result:{result ??'-'}</p>
+      <p>result: {result ?? '-'}</p>
+
+      <div id="controls-bar">
+        <button className="control-btn" onClick={handleStartGame}>Start Game</button>
+        <button className="control-btn" onClick={handleHit}>Hit</button>
+        <button className="control-btn" onClick={handleStand}>Stand</button>
+      </div>
     </div>
+    
   )
 }
 
