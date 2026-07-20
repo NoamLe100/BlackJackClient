@@ -4,8 +4,8 @@ const client = 'http://localhost:3000'
 
 
 
-export const startGame = async (money: number) => {
-  const response = await axios.post(`${client}/start`, { money })
+export const startGame = async (bet: number) => {
+  const response = await axios.post(`${client}/start`, { bet })
   return response.data
 }
 
@@ -15,7 +15,16 @@ export const hit = async () => {
 }
 
 export const stand = async () => {
-  const response = await axios.post(`${client}/stand`)
+  const response = await axios.post(`${client}/stand`,)
+  return response.data
+}
+
+export const doubleDown = async () => {
+  const response = await axios.post(`${client}/double`);
+  return response.data;
+};
+export const getBalance = async () => {
+  const response = await axios.get(`${client}/balance`)
   return response.data
 }
 
