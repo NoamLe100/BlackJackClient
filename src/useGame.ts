@@ -92,8 +92,8 @@ export function useGame() {
     hit,
     stand,
     double,
-    addChip: (value) => setBetInput((prev) => prev + value),
     setBet: setBetInput,
+    addChip: (value) => setBetInput((prev) => prev + value),
   };
 
   return { game, result, betInput, isPlaying, actions };

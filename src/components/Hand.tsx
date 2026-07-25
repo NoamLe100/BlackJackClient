@@ -11,9 +11,9 @@ function Hand({ owner, cards, sum }: HandProps) {
   return (
     <>
       <div id={`${owner}-hand`}>
-        {cards.map((card, i) => (
+        {cards.map((card) => (
           <img
-            key={i}
+            key={`${card.value}-${card.suit}`}
             src={getImagePath(card)}
             alt={`${card.value} of ${card.suit}`}
             className="card-img"
