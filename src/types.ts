@@ -7,21 +7,30 @@
     imagePath: string;
   }
 
-  export interface Game {              
-    playerSum: number;
-    playerCards: Card[];
-    dealerSum: number;                 
-    dealerCards: Card[]; 
-    playerBalanc:number;  
-    bet:number;     
-  }
+  export type Game = {
+  playerSum: number;
+  dealerSum: number;
+  playerCards: Card[];
+  dealerCards: Card[];
+  playerBalance: number; // ← היה playerBalanc
+  bet: number;
+};
+
+export type GameActions = {
+  start: () => void;
+  hit: () => void;
+  stand: () => void;
+  double: () => void;
+  addChip: (value: number) => void;
+  setBet: (value: number) => void;
+};
 
   const valueNameMap: Record<CardValue, string> = {
     'A': 'ace', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6',
     '7': '7', '8': '8', '9': '9', '10': '10',
     'J': 'jack', 'Q': 'queen', 'K': 'king'
   };
-
+  
   export function getImagePath(card: Card): string {
      if (card.imagePath) {
     return card.imagePath;   
